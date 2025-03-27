@@ -8,7 +8,7 @@ const Footer = () => {
       <div className="footer-content">
         <div className="footer-content-left">
             <img src={assets.logo} alt="" />
-            <p>Established in 2025, Myfood is an innovative online food delivery company committed to transforming the way people experience food. With a focus on convenience, quality, and sustainability, Myfood connects customers with a diverse range of restaurants, cloud kitchens, and home chefs, ensuring fresh and delicious meals delivered straight to their doorstep.</p>
+            <p>At Myfood, we are passionate about creating memorable culinary experiences. Founded on the belief that food should be both delicious and nutritious, we specialize in offering fresh, locally sourced ingredients that bring out the best in every meal.</p>
             <div className="footer-social-icons">
                 <img src={assets.facebook_icon} alt="" />
                 <img src={assets.twitter_icon} alt="" />
@@ -27,13 +27,13 @@ const Footer = () => {
         <div className="footer-content-right">
             <h2>GET IN TOUCH</h2>
             <ul>
-                <li>+1-212-456-7890</li>
+                <li>+91-7015484404</li>
                 <li>contact@Myfood.com</li>
             </ul>
         </div>
       </div>
       <hr />
-      <p className="footer-copyright">Copyright 2024 © My food.com - All Right Reserved.</p>
+      <p className="footer-copyright">Copyright 2024 © Myfood.com - All Right Reserved.</p>
     </div>
   )
 }
