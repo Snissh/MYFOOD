@@ -1,3 +1,4 @@
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import { connectDB } from "./config/db.js";
@@ -6,33 +7,46 @@ import foodRouter from "./routes/foodRoute.js";
 import cartRouter from "./routes/cartRoute.js";
 import orderRouter from "./routes/orderRoute.js";
 import testRouter from "./routes/testRoute.js";
-import 'dotenv/config';
 
-// app config
 const app = express();
 const port = process.env.PORT || 4000;
 
-// middlewares
+const allowedOrigins = [
+    "http://localhost:5173",
+    "http://localhost:5174",
+    process.env.FRONTEND_URL,
+    process.env.ADMIN_URL,
+    ...(process.env.CLIENT_ORIGINS || "").split(",").map((origin) => origin.trim())
+].filter(Boolean);
+
+app.use(cors({
+    origin(origin, callback) {
+        // Allow server-to-server requests and configured browser origins only.
+        if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+        return callback(new Error("Origin is not allowed by CORS"));
+    }
+}));
 app.use(express.json());
-app.use(cors());
 
-// db connection
-connectDB();
-
-// api endpoints
 app.use("/api/user", userRouter);
 app.use("/api/food", foodRouter);
 app.use("/images", express.static("uploads"));
 app.use("/api/cart", cartRouter);
 app.use("/api/order", orderRouter);
-
-// Test route 
 app.use("/api", testRouter);
 
-// Root route
 app.get("/", (req, res) => {
     res.send("API Working");
 });
 
-// Start server
-app.listen(port, () => console.log(`Server started on http://localhost:${port} `));
+const startServer = async () => {
+    try {
+        await connectDB();
+        app.listen(port, () => console.log(`Server listening on port ${port}`));
+    } catch (error) {
+        console.error("Unable to start API:", error);
+        process.exit(1);
+    }
+};
+
+startServer();
